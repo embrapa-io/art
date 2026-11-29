@@ -13,6 +13,7 @@
 #   forge/characters/tools/build-characters.sh <ui/public/characters do Forge> [persona ...]
 #   forge/characters/tools/build-characters.sh ~/Projects/embrapa.io/forge/ui/public/characters              # todas
 #   forge/characters/tools/build-characters.sh ~/Projects/embrapa.io/forge/ui/public/characters theo hannah  # só essas
+# Quadros maiores (vídeos): BUST=640 forge/characters/tools/build-characters.sh <pasta> (padrão 320, o da interface).
 # A conferência vai para art/forge/characters/contact-sheet.png; abra e olhe antes de commitar os quadros no Forge.
 set -euo pipefail
 
@@ -43,7 +44,7 @@ for persona in "$@"; do
   PERSONAS+=("$persona")
 done
 
-docker run --rm -v "$ART:/art:ro" -v "$WORK:/work" -v "$OUT:/out" -v "$ART/..:/characters" "$IMAGE" sh -euc "
+docker run --rm -e BUST="${BUST:-320}" -v "$ART:/art:ro" -v "$WORK:/work" -v "$OUT:/out" -v "$ART/..:/characters" "$IMAGE" sh -euc "
   pip install -q --root-user-action=ignore --disable-pip-version-check $PIP
   for p in ${PERSONAS[*]}; do
     python /art/compose_characters.py /work/\$p.png /work/\$p-mask.png /work/\$p-faces.json \$p /out

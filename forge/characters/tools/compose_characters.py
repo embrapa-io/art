@@ -30,8 +30,9 @@ import numpy as np
 from PIL import Image
 
 POSES = ["idle", "blinking", "talking", "thinking", "celebrating", "waving"]
-BUST = 320
-WAVING = (320, 400)
+# BUST (env) muda o tamanho: 320 para a interface do Forge; 640 para os vídeos (o busto em destaque no 4K).
+BUST = int(__import__("os").environ.get("BUST", "320"))
+WAVING = (BUST, BUST * 5 // 4)
 FACE_FRACTION = 0.45  # altura do rosto ÷ altura do quadro do busto
 SEARCH = 28  # deslocamento máximo, em pixels da prancha, procurado no alinhamento das poses
 
